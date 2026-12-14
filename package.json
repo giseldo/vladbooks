@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:vercel": "vite build --config vite.vercel.config.ts",
     "build:pages": "vite build --config vite.pages.config.ts && vite build --config vite.prerender.config.ts && node scripts/prerender.mjs && node scripts/validate-static.mjs && node scripts/validate-quizzes.mjs && node scripts/validate-practice.mjs && node scripts/validate-numbering.mjs && npm run check:math-layout",
     "check:math": "node scripts/validate-math.mjs",
     "check:markup": "node scripts/validate-markup.mjs",
@@ -26,6 +27,7 @@
   "dependencies": {
     "katex": "0.18.3",
     "lucide-react": "^1.31.0",
+    "nitro": "^3.0.261211-rc",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "react-markdown": "^10.1.0",
@@ -48,14 +50,14 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "16.4.0",
+    "parse5": "7.3.0",
     "react-server-dom-webpack": "19.2.6",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.59.3",
     "vinext": "1.0.0-beta.2",
     "vite": "8.0.13",
-    "wrangler": "4.92.0",
-    "parse5": "7.3.0"
+    "wrangler": "4.92.0"
   },
   "type": "module",
   "overrides": {
