@@ -27,7 +27,6 @@
   "dependencies": {
     "katex": "0.18.3",
     "lucide-react": "^1.31.0",
-    "nitro": "^3.0.261211-rc",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "react-markdown": "^10.1.0",
