@@ -36,7 +36,7 @@ import { QuizReader, QuizMarkdown, questionAnchor, questionLabel } from './QuizR
 import { practiceFor, practiceModules, practiceAnchor, type Practice } from './practice';
 import { PracticeReader, PracticeMarkdown } from './PracticeReader';
 
-const copy = {
+const baseCopy = {
   ru: {
     brand: "Открытые лекции",
     author: "Влад Куликов",
@@ -165,6 +165,57 @@ const copy = {
   },
 } as const;
 
+const copy = {
+  ...baseCopy,
+  "pt-BR": {
+    ...baseCopy.en,
+    brand: "Cursos abertos",
+    home: "Início",
+    eyebrow: "IA / ML · LLM · EDUCAÇÃO · TRÊS CURSOS AVANÇADOS · PT-BR",
+    heroText: "Cursos abertos de inteligência artificial e aprendizado de máquina, com conteúdo técnico, fundamentos matemáticos e prática de engenharia.",
+    viewCourses: "Explorar os cursos",
+    aboutTitle: "Sobre os cursos",
+    aboutText: "Cursos organizados como percursos completos, da intuição e da matemática à implementação e à prática de engenharia.",
+    aboutAudience: "Para profissionais de aprendizado de máquina e estudantes com conhecimentos básicos de matemática universitária e Python.",
+    seriesEyebrow: "Série em expansão",
+    seriesTitle: "Cursos disponíveis",
+    seriesText: "Três cursos independentes. Cada um pode ser estudado separadamente.",
+    start: "Ler no site",
+    stepik: "Abrir no Stepik",
+    leanpub: "PDF / EPUB em inglês · Apoie o autor",
+    courseContentTitle: "Curso completo · Gratuito",
+    courseContentText: "Módulos e materiais de estudo",
+    studyHere: "Estudar neste site",
+    siteHint: "Plataforma principal",
+    stepikHint: "Se preferir o Stepik",
+    bookText: "Baixe gratuitamente ou apoie o autor no Leanpub",
+    modules: "módulos",
+    pages: "páginas no PDF",
+    illustrations: "ilustrações",
+    library: "Biblioteca",
+    search: "Buscar módulo",
+    contents: "Conteúdo",
+    previous: "Anterior",
+    next: "Próximo",
+    loading: "Carregando módulo…",
+    error: "Não foi possível abrir o texto do módulo.",
+    openSource: "Código-fonte do site",
+    licenses: "Licenças",
+    citation: "Citação",
+    edition: "Edição",
+    boundaryLabel: "Onde estudar",
+    boundary: "Os módulos traduzidos para português brasileiro estão disponíveis neste site.",
+    allMaterials: "Todos os materiais",
+    noResults: "Nenhum módulo encontrado",
+    modulesMenu: "Módulos do curso",
+    outlineMenu: "Sumário do módulo",
+    showModules: "Mostrar módulos",
+    hideModules: "Ocultar módulos",
+    showOutline: "Mostrar sumário",
+    hideOutline: "Ocultar sumário",
+  },
+} as const;
+
 const courseNumbers: Record<CourseKey, string> = {
   "modern-llms": "01",
   "rl-for-llm": "02",
@@ -175,14 +226,17 @@ const leanpubUrls: Record<CourseKey, Record<Language, string>> = {
   "modern-llms": {
     en: "https://leanpub.com/modern-llms",
     ru: "https://leanpub.com/modern-llms-ru",
+    "pt-BR": "",
   },
   "rl-for-llm": {
     en: "https://leanpub.com/reinforcement-learning-for-llm",
     ru: "https://leanpub.com/reinforcement-learning-for-llm-ru",
+    "pt-BR": "",
   },
   "information-theory-for-ml": {
     en: "https://leanpub.com/information-theory-for-ml",
     ru: "https://leanpub.com/information-theory-for-ml-ru",
+    "pt-BR": "",
   },
 };
 
@@ -190,14 +244,17 @@ const coursePageCounts: Record<CourseKey, Record<Language, number>> = {
   "modern-llms": {
     ru: 510,
     en: 463,
+    "pt-BR": 0,
   },
   "rl-for-llm": {
     ru: 339,
     en: 306,
+    "pt-BR": 0,
   },
   "information-theory-for-ml": {
     ru: 335,
     en: 320,
+    "pt-BR": 0,
   },
 };
 
@@ -235,8 +292,8 @@ function StepikNotice({ language }: { language: Language }) {
   const previouslyDismissed = useSyncExternalStore(subscribeNotice, readNoticePreference, () => false);
   if (!config.stepikNotice || dismissed || previouslyDismissed) return null;
   return <aside className="stepik-notice">
-    <span>{language === "ru" ? "Все материалы курса доступны на этом сайте: лекции, тесты, упражнения с решениями и файлы для практики. Если вам удобнее Stepik, курс доступен и там." : "All course materials are available on this site: lectures, quizzes, worked exercises and practice files. The course is also available on Stepik if you prefer."}</span>
-    <button className="js-only" aria-label={language === "ru" ? "Скрыть уведомление" : "Dismiss notice"} onClick={() => {
+    <span>{language === "ru" ? "Все материалы курса доступны на этом сайте: лекции, тесты, упражнения с решениями и файлы для практики. Если вам удобнее Stepik, курс доступен и там." : language === "pt-BR" ? "Os módulos traduzidos para português brasileiro estão disponíveis neste site." : "All course materials are available on this site: lectures, quizzes, worked exercises and practice files. The course is also available on Stepik if you prefer."}</span>
+    <button className="js-only" aria-label={language === "ru" ? "Скрыть уведомление" : language === "pt-BR" ? "Fechar aviso" : "Dismiss notice"} onClick={() => {
       setDismissed(true);
       try { sessionStorage.setItem("stepik-notice-dismissed", "1"); } catch { /* Storage is optional. */ }
     }}><X size={16} /></button>
@@ -531,7 +588,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
     activeCourse && moduleIndex >= 0 && moduleIndex < activeCourse.modules.length - 1
       ? activeCourse.modules[moduleIndex + 1]
       : undefined;
-  const displayMarkdown = section ? '' : markdown.replace(/^#\s+.+?\r?\n+/, "");
+  const displayMarkdown = section ? '' : markdown.replace(/^\uFEFF?#\s+.+?\r?\n+/, "");
   const headingIndex = useMemo(
     () => practice ? practice.items.map((item, index) => ({line: index + 1, depth: 2, label: item.title, id: practiceAnchor(practice.section, item.id)})) : quiz ? quiz.questions.map((q, index) => ({ line: index + 1, depth: 2, label: questionLabel(q, language === 'ru'), id: questionAnchor(q) })) : markdownHeadings(displayMarkdown),
     [displayMarkdown, quiz, practice, language],
@@ -637,9 +694,9 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
             <Code2 size={17} />
             <span className="desktop-label">GitHub</span>
           </a>
-          <a className="language-toggle" href={buildLocation(language === "ru" ? "en" : "ru", courseKey, moduleKey, section)} hrefLang={language === "ru" ? "en" : "ru"} aria-label="Switch language" aria-disabled={loading}>
+          <a className="language-toggle" href={buildLocation(language === "en" ? "pt-BR" : language === "pt-BR" ? "ru" : "en", courseKey, moduleKey, language === "en" ? undefined : section)} hrefLang={language === "en" ? "pt-BR" : language === "pt-BR" ? "ru" : "en"} aria-label="Switch language" aria-disabled={loading}>
             <Languages size={17} />
-            {language === "ru" ? "EN" : "RU"}
+            {language === "en" ? "PT-BR" : language === "pt-BR" ? "RU" : "EN"}
           </a>
         </nav>
       </header>
@@ -655,7 +712,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
       {notFound ? (
         <main className="course-overview reading-column"><h1 className="reading-title">404 · {language === "ru" ? "Страница не найдена" : "Page not found"}</h1>
           <p>{language === "ru" ? "Проверьте адрес или перейдите к библиотеке курсов." : "Check the address or return to the course library."}</p>
-          <a href="/">English library</a> · <a href="/ru/">Библиотека на русском</a>
+          <a href="/">English library</a> · <a href="/ru/">Библиотека на русском</a> · <a href="/pt-br/">Biblioteca em português</a>
         </main>
       ) : activeCourse && !activeModule ? (
         <main className="course-overview reading-column">
@@ -666,7 +723,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
           <p><a className="primary-link" href={buildLocation(language, courseKey, activeCourse.modules[0].module_key)}>{t.start} <ArrowRight size={18} /></a></p>
           <h2>{t.contents}</h2>
           <ol className="course-contents">{activeCourse.modules.map(module => <li key={module.id}><a href={buildLocation(language, courseKey, module.module_key)}>{module.title}</a>{quizFor(courseKey, module.module_key, language) && <> · <a className="course-quiz-link" href={buildLocation(language, courseKey, module.module_key, 'tests')}>{language === 'ru' ? 'Тесты' : 'Quizzes'}</a></>}{(['exercises','notebooks'] as const).map(kind => practiceFor(courseKey,module.module_key,language,kind) && <span key={kind}> · <a className="course-quiz-link" href={buildLocation(language,courseKey,module.module_key,kind)}>{kind === 'exercises' ? (language === 'ru' ? 'Упражнения' : 'Exercises') : (language === 'ru' ? 'Ноутбуки' : 'Notebooks')}</a></span>)}</li>)}</ol>
-          <p><a href={activeCourse.stepik_url}>{t.stepik}</a> · <a href={leanpubUrls[activeCourse.course_key][language]}>{t.leanpub}</a></p>
+          {language !== "pt-BR" && <p><a href={activeCourse.stepik_url}>{t.stepik}</a> · <a href={leanpubUrls[activeCourse.course_key][language]}>{t.leanpub}</a></p>}
         </main>
       ) : !activeCourse || !activeModule ? (
         <main className="home-view">
@@ -766,7 +823,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
                           </a>
                         </section>
 
-                        <section className="access-panel access-panel-book">
+                          {language !== "pt-BR" && <section className="access-panel access-panel-book">
                           <p className="access-title">{t.bookTitle}</p>
                           <p className="access-description">{t.bookText}</p>
                           <a
@@ -778,7 +835,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
                             {t.leanpub}
                             <ExternalLink size={15} />
                           </a>
-                        </section>
+                          </section>}
                       </div>
                     </article>
                   );
@@ -809,14 +866,14 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
                   {t.stepik}
                   <ExternalLink size={14} />
                 </a>
-                <a
+                {language !== "pt-BR" && <a
                   href={leanpubUrls[activeCourse.course_key][language]}
                   target="_blank"
                   rel="noreferrer"
                 >
                   {t.leanpub}
                   <ExternalLink size={14} />
-                </a>
+                </a>}
               </div>
             </div>
             <label className="module-search">
@@ -834,7 +891,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
                     aria-current={module.id === activeModule.id ? "page" : undefined}
                     href={buildLocation(language, activeCourse.course_key, module.module_key, moduleSection(module.module_key))}>
                     <span>{formatModuleNumber(module)}</span>
-                    <strong>{module.title.replace(/^(Module|Модуль)\s+\d+b?[.:]?\s*/i, "")}</strong>
+                    <strong>{module.title.replace(/^(Module|Модуль|Módulo)\s+\d+b?[.:]?\s*/i, "")}</strong>
                   </a>
                 ))
               ) : (
@@ -889,7 +946,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
                       const equation = courseKey === 'modern-llms' && moduleKey === 'module-20' && props.className?.split(' ').includes('katex-display');
                       // Focus allows keyboard users to scroll wide equations.
                       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-                      if (equation) return <span className="reference-equation" tabIndex={0} role="group" aria-label={language === 'ru' ? 'Формула' : 'Equation'} dangerouslySetInnerHTML={{ __html: module20Equation(node, language) }} />;
+                      if (equation && language !== 'pt-BR') return <span className="reference-equation" tabIndex={0} role="group" aria-label={language === 'ru' ? 'Формула' : 'Equation'} dangerouslySetInnerHTML={{ __html: module20Equation(node, language) }} />;
                       return <span {...props} />;
                     },
                     h2: ({ children, node }) => {
@@ -934,7 +991,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
                         ? value
                         : `${getBaseUrl()}${value.replace(/^\.\//, "")}`;
                       const section = headingIndex.filter(heading => heading.line < (node?.position?.start.line ?? 0)).at(-1)?.label ?? activeModule.title;
-                      return <img src={resolved} alt={alt || `${language === "ru" ? "Иллюстрация к разделу" : "Illustration for"}: ${section}`} loading="lazy" />;
+                      return <img src={resolved} alt={alt || `${language === "ru" ? "Иллюстрация к разделу" : language === "pt-BR" ? "Ilustração da seção" : "Illustration for"}: ${section}`} loading="lazy" />;
                     },
                     table: ({ children }) => (
                       <div className="table-scroll">
@@ -990,7 +1047,7 @@ export function CourseLibrary({ initialLanguage = "en", initialPage, initialMark
 
       <footer className="site-footer">
         <span>
-          © 2026 {t.author} · {language === "ru" ? "Тексты обновлены" : "Text updated"} {publication.content_updated}
+          © 2026 {t.author} · {language === "ru" ? "Тексты обновлены" : language === "pt-BR" ? "Textos atualizados" : "Text updated"} {publication.content_updated}
         </span>
         <nav aria-label="Publication information">
           <a

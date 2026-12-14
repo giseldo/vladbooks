@@ -1,6 +1,6 @@
 /** @param {string} value */
 function slugify(value) {
-  return value.toLowerCase().replace(/[`*_()[\]{}]/g, "")
+  return value.toLowerCase().normalize("NFD").replace(/([\p{Script=Latin}])\p{M}+/gu, "$1").normalize("NFC").replace(/[`*_()[\]{}]/g, "")
     .replace(/[^a-zа-яё0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 80);
 }
 

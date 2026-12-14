@@ -4,7 +4,7 @@ import { courses, buildLocation, pageMetadata, type PageRoute } from "./app/site
 import { quizFor } from './app/quizzes';
 import { practiceFor } from './app/practice';
 
-export const routes: PageRoute[] = (["en", "ru"] as const).flatMap(language => [
+export const routes: PageRoute[] = (["en", "ru", "pt-BR"] as const).flatMap(language => [
   { language, courseKey: null, moduleKey: null },
   ...courses.filter(course => course.language === language).flatMap(course => [
     { language, courseKey: course.course_key, moduleKey: null },

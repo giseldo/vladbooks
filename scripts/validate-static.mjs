@@ -40,9 +40,9 @@ for (const page of manifest) {
   const canonical = headNodes.filter(node => attr(node, "rel") === "canonical");
   check(canonical.length === 1 && attr(canonical[0], "href") === origin + label, label, "Wrong canonical");
   check(!headNodes.some(node => Object.values(Object.fromEntries((node.attrs ?? []).map(a => [a.name, a.value]))).some(value => /localhost|127\.0\.0\.1|vladgkulikov\.github\.io|chatgpt\.site/.test(value))), label, "Non-production metadata URL");
-  for (const language of ["en", "ru"]) {
+  for (const language of ["en", "ru", "pt-BR"]) {
     const alternate = headNodes.find(node => attr(node, "hreflang") === language);
-    const expected = buildLocation(language, page.courseKey, page.moduleKey, page.section);
+    const expected = buildLocation(language, page.courseKey, page.moduleKey, language === "pt-BR" && page.section ? undefined : page.section);
     check(attr(alternate, "href") === origin + expected && pages.has(expected), label, "Wrong reciprocal hreflang");
   }
   for (const field of ["og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
@@ -96,7 +96,7 @@ for (const page of manifest) {
   }
   counts.pages++;
 }
-check(manifest.length === 202 + practiceModules.length && counts.lectures === 98 && counts.quizzes === 96 && counts.exercises === 94 && counts.notebooks === 66, "catalog", "Expected 362 pages: 98 lectures, 96 quizzes, 94 exercise pages and 66 notebook pages");
+check(manifest.length === 255 + practiceModules.length && counts.lectures === 147 && counts.quizzes === 96 && counts.exercises === 94 && counts.notebooks === 66, "catalog", "Expected 415 pages: 147 lectures, 96 quizzes, 94 exercise pages and 66 notebook pages");
 const sitemap = fs.readFileSync("dist-pages/sitemap.xml", "utf8");
 check((sitemap.match(/<loc>/g) ?? []).length === manifest.length, "sitemap", "Wrong URL count");
 for (const page of manifest) check(sitemap.includes(`<loc>${origin}${page.path}</loc>`), "sitemap", `Missing ${page.path}`);
@@ -105,7 +105,8 @@ const errorPage = fs.readFileSync("dist-pages/404.html", "utf8");
 check(errorPage.includes('name="robots" content="noindex"') && errorPage.includes('href="/ru/"'), "404", "Missing noindex or library links");
 for (const file of ["robots.txt", "llms.txt", "agents.txt"]) check(fs.readFileSync(`dist-pages/${file}`, "utf8").includes(origin), file, "Missing canonical domain");
 for (const course of catalog.courses) for (const lecture of course.modules) {
-  const legacy = new URL(`/${course.language === "ru" ? "ru/" : ""}?course=${course.course_key}&module=${lecture.module_key}`, origin);
+  const prefix = course.language === "ru" ? "/ru/" : course.language === "pt-BR" ? "/pt-br/" : "/";
+  const legacy = new URL(`${prefix}?course=${course.course_key}&module=${lecture.module_key}`, origin);
   const parsed = parseUrl(legacy);
   check(parsed.courseKey === course.course_key && parsed.moduleKey === lecture.module_key && parsed.language === course.language, "legacy", legacy.href);
   const source = fs.readFileSync(`public/content/${lecture.content_file}`, "utf8").replaceAll("\r\n", "\n");

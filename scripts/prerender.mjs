@@ -31,6 +31,7 @@ function writePage(route) {
       `<link rel="canonical" href="${meta.canonical}">`,
       `<link rel="alternate" hreflang="en" href="${meta.en}">`,
       `<link rel="alternate" hreflang="ru" href="${meta.ru}">`,
+      `<link rel="alternate" hreflang="pt-BR" href="${meta["pt-BR"]}">`,
       `<link rel="alternate" hreflang="x-default" href="${meta.en}">`,
     ] : ['<meta name="robots" content="noindex">']),
     ...["title", "description", "image"].flatMap(key => [
@@ -39,8 +40,8 @@ function writePage(route) {
     ]),
     '<meta name="twitter:card" content="summary_large_image">', '<meta property="og:type" content="website">',
     `<meta property="og:url" content="${meta.canonical}">`,
-    `<meta property="og:locale" content="${route.language === "ru" ? "ru_RU" : "en_US"}">`,
-    `<meta property="og:locale:alternate" content="${route.language === "ru" ? "en_US" : "ru_RU"}">`,
+    `<meta property="og:locale" content="${route.language === "pt-BR" ? "pt_BR" : route.language === "ru" ? "ru_RU" : "en_US"}">`,
+    `<meta property="og:locale:alternate" content="${route.language === "ru" ? "en_US" : route.language === "pt-BR" ? "en_US" : "ru_RU"}">`,
     '<link rel="alternate" type="text/plain" href="/llms.txt" title="Library guide for language models">',
     ...Object.entries(config.verification).filter(([, value]) => value).map(([provider, value]) =>
       `<meta name="${provider === "google" ? "google-site-verification" : "yandex-verification"}" content="${escape(value)}">`),

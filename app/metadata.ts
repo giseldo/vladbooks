@@ -13,6 +13,7 @@ const icons: Metadata["icons"] = {
 const languageAlternates = {
   en: "/",
   ru: "/ru/",
+  "pt-BR": "/pt-br/",
   "x-default": "/",
 };
 
@@ -72,4 +73,14 @@ export const russianMetadata: Metadata = {
       "Три углублённых AI/ML-курса на русском и английском: Modern LLMs, RL для LLM и теория информации для машинного обучения.",
     images: ["/og.png"],
   },
+};
+
+export const portugueseMetadata: Metadata = {
+  metadataBase: siteUrl,
+  icons,
+  title: "Cursos abertos de Vlad Kulikov",
+  description: "Três cursos avançados de IA e aprendizado de máquina em português brasileiro: LLMs Modernos, Aprendizado por Reforço para LLMs e Teoria da Informação para Aprendizado de Máquina.",
+  alternates: { canonical: "/pt-br/", languages: languageAlternates },
+  openGraph: { title: "Cursos abertos de Vlad Kulikov", description: "Três cursos avançados de IA e aprendizado de máquina em português brasileiro.", type: "website", url: "/pt-br/", locale: "pt_BR", alternateLocale: ["en_US", "ru_RU"], images: [{ url: "/og.png", width: 1732, height: 910 }] },
+  twitter: { card: "summary_large_image", title: "Cursos abertos de Vlad Kulikov", description: "Cursos de IA e aprendizado de máquina em português brasileiro.", images: ["/og.png"] },
 };
