@@ -94,7 +94,7 @@ Cada projeção tem forma $d\times d_h$; seu resultado tem forma $t\times d_h$. 
 A RoPE rotaciona consultas e chaves em cada posição. Na convenção `rotate_half`, a coordenada $i$ é pareada com a coordenada $i+d_h/2$, para $i=0,\ldots,d_h/2-1$. Com frequência $\omega_i=10000^{-2i/d_h}$ e posição $p$, o par $(a,b)$ se transforma em
 
 $$
-\begin{aligned}a'&=a\cos(p\omega_i)-b\sin(p\omega_i),\b'&=a\sin(p\omega_i)+b\cos(p\omega_i).\end{aligned}
+\begin{aligned}a'&=a\cos(p\omega_i)-b\sin(p\omega_i),\\b'&=a\sin(p\omega_i)+b\cos(p\omega_i).\end{aligned}
 $$
 
 Chamemos essa rotação de $\mathcal R_p$. Aplique-a às linhas de $Q_j$ e $K_g$, produzindo $\widetilde Q_j$ e $\widetilde K_g$. Nesta configuração, os valores não são rotacionados, e a rotação fixa não introduz parâmetros treináveis. O produto escalar de dois vetores rotacionados depende de sua rotação relativa; assim, diferenças de posição entram na pontuação de atenção. O pareamento das coordenadas faz parte da definição do modelo; alterá-lo sem transformar os pesos altera a função.
