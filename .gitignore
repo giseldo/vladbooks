@@ -43,3 +43,6 @@ yarn-error.log*
 /work/
 
 /build-static/
+
+# saida de build (nitro)
+/.output/
